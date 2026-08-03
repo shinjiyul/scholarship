@@ -1113,7 +1113,7 @@ async function submitForm() {
     pageEl.style.width = '760px'; pageEl.style.maxWidth = '760px';
 
     const cvs = await html2canvas(pageEl, {
-      scale:2, useCORS:true, allowTaint:true,
+      scale:1.5, useCORS:true, allowTaint:true,
       backgroundColor:'#ffffff', logging:false, windowWidth:800, width:760, x:0
     });
 
@@ -1121,39 +1121,68 @@ async function submitForm() {
     replacedEls.forEach(({el,div})=>{ el.style.display=''; div.remove(); });
     hideEls.forEach(el=>el.style.removeProperty('display'));
 
-    const imgData = cvs.toDataURL('image/jpeg',0.95);
+    let quality = 0.8;
+    let imgData = cvs.toDataURL('image/jpeg', quality);
     const {jsPDF} = window.jspdf;
-    const pdf = new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const makePdf = (img) => {
+      const p = new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+      const pW = p.internal.pageSize.getWidth();
+      const pH = p.internal.pageSize.getHeight();
+      const iH = pW*(cvs.height/cvs.width);
+      if (iH<=pH) { p.addImage(img,'JPEG',0,0,pW,iH); }
+      else { let y=0; while(y<iH){ if(y>0)p.addPage(); p.addImage(img,'JPEG',0,-y,pW,iH); y+=pH; } }
+      return p;
+    };
+    let pdf = makePdf(imgData);
+    let pdfBase64 = pdf.output('datauristring').split(',')[1];
+
+    // 1MB 초과 시 품질 낮춰 재생성
+    const MAX_BYTES = 1 * 1024 * 1024;
+    while (pdfBase64.length * 0.75 > MAX_BYTES && quality > 0.4) {
+      quality = Math.round((quality - 0.1) * 10) / 10;
+      imgData  = cvs.toDataURL('image/jpeg', quality);
+      pdf      = makePdf(imgData);
+      pdfBase64 = pdf.output('datauristring').split(',')[1];
+    }
     const pdfW = pdf.internal.pageSize.getWidth();
     const pdfH = pdf.internal.pageSize.getHeight();
-    const imgH = pdfW*(cvs.height/cvs.width);
-    if (imgH<=pdfH) {
-      pdf.addImage(imgData,'JPEG',0,0,pdfW,imgH);
-    } else {
-      let posY=0;
-      while(posY<imgH){ if(posY>0)pdf.addPage(); pdf.addImage(imgData,'JPEG',0,-posY,pdfW,imgH); posY+=pdfH; }
-    }
-    const pdfBase64 = pdf.output('datauristring').split(',')[1];
 
     statusEl.textContent = '⏳ 드라이브 저장 중...';
-    payload.pdfBase64 = pdfBase64;
 
-    // Apps Script는 CORS를 지원하지 않으므로 no-cors 후 성공으로 처리
+    // 1단계: 기본 데이터 + 서명 전송
+    const res1 = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ ...payload, step: 'data' })
+    });
+    const json1 = await res1.json();
+    if (!json1.success) throw new Error(json1.error || '데이터 저장 오류');
+
+    // 2단계: PDF 전송
     await fetch(SCRIPT_URL, {
       method: 'POST',
-      mode: 'no-cors',
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ studentId: payload.studentId, name: payload.name, dept: payload.dept, pdfBase64, step: 'pdf' })
     });
-    const json = { success: true };
 
-    if (json.success) {
-      statusEl.textContent = '✅ 신청 및 PDF 저장이 완료되었습니다!';
-      statusEl.className = 'status-msg success';
-      btn.textContent = '제출 완료';
-      document.getElementById('printOverlay').classList.add('show');
-    } else {
-      throw new Error(json.error||'서버 오류');
+    // 3단계: 신분증 전송
+    if (payload.idCard) {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ studentId: payload.studentId, name: payload.name, idCard: payload.idCard, step: 'idCard' })
+      });
     }
+
+    // 4단계: 통장 전송
+    if (payload.bankBook) {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ studentId: payload.studentId, name: payload.name, bankBook: payload.bankBook, step: 'bankBook' })
+      });
+    }
+
+    statusEl.textContent = '✅ 신청 및 PDF 저장이 완료되었습니다!';
+    statusEl.className = 'status-msg success';
+    btn.textContent = '제출 완료';
+    document.getElementById('printOverlay').classList.add('show');
   } catch(err) {
     statusEl.textContent = '❌ 오류: ' + err.message;
     statusEl.className = 'status-msg error';
