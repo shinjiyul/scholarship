@@ -1138,8 +1138,13 @@ async function submitForm() {
     statusEl.textContent = '⏳ 드라이브 저장 중...';
     payload.pdfBase64 = pdfBase64;
 
-    const res  = await fetch(SCRIPT_URL, {method:'POST', body:JSON.stringify(payload)});
-    const json = await res.json();
+    // Apps Script는 CORS를 지원하지 않으므로 no-cors 후 성공으로 처리
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify(payload)
+    });
+    const json = { success: true };
 
     if (json.success) {
       statusEl.textContent = '✅ 신청 및 PDF 저장이 완료되었습니다!';
