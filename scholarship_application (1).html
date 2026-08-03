@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>그린바이오 첨단분야 혁신융합인재 지원금 신청서</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark:   #1e2d4a;
+    --green-mid:    #2e4880;
+    --green-light:  #edf1f9;
+    --green-accent: #c8a84b;
+    --gray-100:     #f8f8f7;
+    --gray-200:     #ebebea;
+    --gray-400:     #9c9c99;
+    --gray-700:     #404040;
+    --text:         #1a1a1a;
+    --border:       #d4d4d0;
+  }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--gray-100);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* 헤더 */
+  .header {
+    background: var(--green-dark);
+    padding: 2rem 1.8rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .header-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #c8a84b;
+    border: 1px solid #c8a84b;
+    border-radius: 2px;
+    padding: 2px 8px;
+    margin-bottom: 0.8rem;
+  }
+  .header h1 { font-size: 1.9rem; font-weight: 700; color: #fff; letter-spacing: -0.02em; line-height: 1.2; }
+  .header-sub { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 0.5rem; }
+  .logo-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+  .logo-dot { width: 28px; height: 28px; border-radius: 50%; background: #c8a84b; display: flex; align-items: center; justify-content: center; }
+  .logo-dot svg { width: 16px; height: 16px; fill: #fff; }
+  .logo-name { font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.85); letter-spacing: 0.02em; }
+
+  /* 섹션 공통 */
+  .section { padding: 1.8rem 1.8rem; border-bottom: 1px solid var(--gray-200); }
+  .section:last-child { border-bottom: none; }
+  .section-title {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--green-mid);
+    margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--gray-200); }
+
+  /* 안내문 섹션 */
+  .notice-section { background: var(--green-light); padding: 1.8rem 1.8rem; border-bottom: 1px solid var(--gray-200); }
+  .notice-section h2 { font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 0.8rem; line-height: 1.5; text-align: left; }
+  .notice-intro { font-size: 0.83rem; color: var(--gray-700); line-height: 1.8; margin-bottom: 1.2rem; word-break: keep-all; text-align: justify; }
+  .notice-block { margin-bottom: 1rem; }
+  .notice-block-title {
+    font-size: 0.82rem; font-weight: 700; color: var(--green-dark);
+    margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.3rem;
+  }
+  .notice-block-title::before { content: "■"; color: var(--green-accent); font-size: 0.7rem; }
+  .notice-block ul { padding-left: 0; list-style: none; }
+  .notice-block ul li {
+    font-size: 0.8rem; color: var(--gray-700); line-height: 1.75;
+    padding-left: 1.2em; text-indent: -1.2em; word-break: keep-all;
+  }
+  .notice-block ul li::before { content: "▸"; font-weight: 600; color: var(--green-accent); margin-right: 0.3em; font-size: 0.72rem; }
+  .notice-sub-item { padding-left: 0.6em; font-size: 0.78rem; color: var(--gray-700); line-height: 1.7; word-break: keep-all; }
+  .notice-sub-item.star::before { content: "* "; color: var(--green-accent); font-weight: 700; }
+  .notice-sub-item.note::before { content: "※ "; color: var(--gray-400); }
+  .notice-divider { border: none; border-top: 1px solid rgba(46,72,128,0.15); margin: 1rem 0; }
+  .notice-closing { font-size: 0.8rem; color: var(--gray-700); line-height: 1.75; word-break: keep-all; margin-top: 0.6rem; }
+
+  /* 기본정보 그리드 */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .info-grid .span2 { grid-column: span 2; }
+  .field { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field label { font-size: 0.76rem; font-weight: 500; color: var(--gray-400); letter-spacing: 0.04em; }
+  .field input, .field select {
+    height: 40px; padding: 0 0.9rem;
+    border: 1px solid var(--border); border-radius: 4px;
+    font-family: inherit; font-size: 0.9rem; color: var(--text);
+    background: var(--gray-100); outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    line-height: 40px; vertical-align: middle;
+    display: flex; align-items: center;
+  }
+  .field input:focus, .field select:focus { border-color: var(--green-mid); background: #fff; }
+  .field input::placeholder { color: var(--gray-400); font-size: 0.83rem; }
+  .field select option[value=""] { color: var(--gray-400); }
+  .field select:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* 계좌번호 행 */
+  .account-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+
+  /* 교육 이수 테이블 */
+  .edu-table-wrap { width: 100%; }
+  .edu-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; table-layout: fixed; }
+  .edu-table thead th {
+    background: var(--green-light); color: var(--green-dark);
+    font-weight: 600; font-size: 0.73rem; letter-spacing: 0.03em;
+    padding: 0.5rem 0.6rem; text-align: center;
+    border: 1px solid var(--border); white-space: normal; word-break: keep-all;
+  }
+  .edu-table tbody tr { background: #fff; }
+  .edu-table tbody tr:nth-child(even) { background: var(--gray-100); }
+  .edu-table tbody td { border: 1px solid var(--gray-200); padding: 0; white-space: nowrap; overflow: hidden; max-width: 0; }
+  .row-num { text-align: center; font-size: 0.73rem; color: var(--gray-400); font-weight: 500; width: 28px; }
+  .edu-table td input {
+    width: 100%; border: none; background: transparent;
+    font-family: inherit; font-size: 0.75rem; color: var(--text);
+    padding: 0.3rem 0; outline: none; text-align: center; box-sizing: border-box;
+  }
+  .edu-table td input:focus { background: #f0f4ff; border-radius: 3px; }
+  .edu-table td input.grade-input { width: 100%; }
+  .td-select {
+    width: 100%; border: none; background: transparent;
+    font-family: inherit; font-size: 0.8rem; color: var(--text);
+    padding: 0.3rem 0.2rem; outline: none; cursor: pointer;
+    white-space: nowrap; text-align: center;
+  }
+  .td-select:focus { background: #f0f4ff; border-radius: 3px; }
+  .auto-credits {
+    background: var(--gray-100) !important; color: var(--gray-700) !important;
+    font-size: 0.75rem; cursor: default;
+    width: 100% !important; max-width: 100%; box-sizing: border-box; padding: 0.3rem 0 !important;
+  }
+  .add-row-btn {
+    margin-top: 0.7rem; font-size: 0.8rem; color: var(--green-mid);
+    background: none; border: 1px dashed var(--green-accent);
+    border-radius: 4px; padding: 0.4rem 1rem; cursor: pointer;
+    display: flex; align-items: center; gap: 0.3rem; transition: background 0.15s;
+  }
+  .add-row-btn:hover { background: var(--green-light); }
+
+  /* 파일 업로드 */
+  .file-upload-group { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.5rem; }
+  .file-upload-item { display: flex; flex-direction: column; gap: 0.3rem; }
+  .file-upload-item label { font-size: 0.76rem; font-weight: 500; color: var(--gray-400); }
+  .file-upload-btn {
+    display: flex; align-items: center; gap: 0.5rem;
+    border: 1.5px dashed var(--border); border-radius: 6px;
+    padding: 0.65rem 1rem; cursor: pointer;
+    font-size: 0.85rem; color: var(--gray-700);
+    background: var(--gray-100); transition: border-color 0.15s, color 0.15s;
+  }
+  .file-upload-btn:hover { border-color: var(--green-mid); color: var(--green-mid); }
+  .file-upload-btn input { display: none; }
+  .file-name-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.5rem; margin-top: 0.3rem;
+  }
+  .file-name-text { font-size: 0.78rem; color: var(--green-mid); flex: 1; word-break: break-all; }
+  .file-delete-btn {
+    font-size: 0.75rem; color: #c0392b;
+    background: #fde8e8; border: 1px solid #e8a0a0;
+    border-radius: 4px; padding: 0.25rem 0.6rem;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .file-delete-btn:hover { background: #f5c0c0; }
+
+  /* 개인정보 동의 */
+  .consent-box {
+    background: var(--gray-100); border: 1px solid var(--gray-200);
+    border-radius: 6px; padding: 1rem;
+    font-size: 0.75rem; line-height: 1.75; color: var(--gray-700);
+    word-break: keep-all; overflow: hidden; text-align: justify;
+  }
+  .consent-box .consent-heading { font-size: 0.82rem; font-weight: 700; color: var(--green-dark); margin-bottom: 0.5rem; }
+  .consent-box .consent-sub { margin: 0.6rem 0 0.3rem; font-weight: 600; color: var(--gray-700); font-size: 0.78rem; }
+  .consent-box .consent-item { padding-left: 1em; text-indent: -1em; }
+  .consent-check { display: flex; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+  .consent-check label { display: flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; font-weight: 500; cursor: pointer; }
+  .consent-check input[type=radio] { accent-color: var(--green-mid); width: 16px; height: 16px; }
+
+  /* 서약서 */
+  .pledge-text { font-size: 0.9rem; line-height: 1.9; color: var(--gray-700); padding: 0.5rem 0; }
+  .date-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-size: 0.9rem; color: var(--text); font-weight: 500; }
+  .date-row input[type=text] {
+    border: none; border-bottom: 1.5px solid var(--border); background: transparent;
+    font-family: inherit; font-size: 0.95rem; font-weight: 500;
+    text-align: center; outline: none; padding: 2px 0; color: var(--text);
+  }
+  .date-row input[type=text]:focus { border-bottom-color: var(--green-mid); }
+  .sig-wrapper { display: flex; flex-direction: column; gap: 0.5rem; }
+  .sig-canvas-wrap { position: relative; border: 1.5px solid var(--border); border-radius: 6px; background: #fafafa; overflow: hidden; }
+  .sig-canvas-wrap canvas { display: block; width: 100%; cursor: crosshair; touch-action: none; }
+  .sig-placeholder {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    pointer-events: none; opacity: 0.25; font-size: 0.85rem; color: var(--gray-700); letter-spacing: 0.1em;
+  }
+  .sig-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 0.3rem; }
+  .sig-status { font-size: 0.76rem; color: var(--green-mid); font-weight: 500; min-height: 1.1rem; }
+  .btn-clear-sig {
+    font-size: 0.78rem; color: var(--gray-400); background: none;
+    border: 1px solid var(--gray-200); border-radius: 4px;
+    padding: 0.3rem 0.7rem; cursor: pointer; transition: all 0.15s;
+  }
+  .btn-clear-sig:hover { border-color: var(--border); color: var(--gray-700); }
+  .pledge-sig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 0.5rem; }
+  .pledge-name-box {
+    border: 1px solid var(--gray-200); border-radius: 6px;
+    padding: 0.7rem 1rem; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 0.4rem;
+    background: var(--gray-100); height: 100px;
+  }
+  .pledge-name-label { font-size: 0.7rem; font-weight: 600; color: var(--gray-400); letter-spacing: 0.06em; }
+  .pledge-name-value { font-size: 1rem; font-weight: 600; color: var(--text); }
+  .pledge-sig-box {
+    border: 1px solid var(--gray-200); border-radius: 6px;
+    padding: 0.5rem 0.7rem; display: flex; flex-direction: column;
+    gap: 0.3rem; height: 100px;
+  }
+  .pledge-sig-label { font-size: 0.7rem; font-weight: 600; color: var(--gray-400); letter-spacing: 0.06em; text-align: center; display: block; }
+
+  /* 유의사항 */
+  .notice-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  .notice-list li { font-size: 0.76rem; color: var(--gray-700); line-height: 1.55; padding-left: 1.1rem; position: relative; word-break: keep-all; }
+  .notice-list li::before { content: attr(data-n); position: absolute; left: 0; font-weight: 600; color: var(--green-mid); font-size: 0.78rem; }
+  .notice-list li strong { color: var(--green-dark); font-weight: 600; }
+
+  /* 제출 버튼 */
+  .submit-section {
+    padding: 1.5rem 1.8rem 2rem; background: var(--gray-100);
+    border-top: 1px solid var(--gray-200);
+    display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+  }
+  .btn-submit {
+    width: 100%; max-width: 320px; height: 50px;
+    background: var(--green-dark); color: #fff; border: none;
+    border-radius: 6px; font-family: inherit; font-size: 1rem;
+    font-weight: 600; letter-spacing: 0.04em; cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-submit:hover { background: var(--green-mid); }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit:disabled { background: var(--gray-400); cursor: not-allowed; transform: none; }
+  .status-msg { font-size: 0.85rem; text-align: center; min-height: 1.3rem; font-weight: 500; }
+  .status-msg.success { color: var(--green-mid); }
+  .status-msg.error   { color: #c0392b; }
+
+
+  /* ─── 만족도 조사 ─── */
+  .survey-item { display:flex; flex-direction:column; gap:0.5rem; }
+  .survey-q {
+    font-size:0.83rem; color:var(--text); line-height:1.65; word-break:keep-all;
+  }
+  .survey-num { font-weight:700; color:var(--green-mid); margin-right:0.3rem; }
+  .survey-options {
+    display:flex; flex-wrap:wrap; gap:0.4rem 1.2rem;
+    padding:0.6rem 0.8rem;
+    background:var(--gray-100); border-radius:6px;
+    border:1px solid var(--gray-200);
+  }
+  .survey-options label {
+    display:flex; align-items:center; gap:0.3rem;
+    font-size:0.82rem; color:var(--gray-700); cursor:pointer;
+    white-space:nowrap;
+  }
+  .survey-options input[type=radio] { accent-color:var(--green-mid); width:15px; height:15px; }
+  .survey-textarea {
+    width:100%; min-height:72px; padding:0.6rem 0.8rem;
+    border:1px solid var(--border); border-radius:6px;
+    font-family:inherit; font-size:0.83rem; color:var(--text);
+    background:var(--gray-100); resize:vertical; outline:none;
+    transition:border-color 0.15s;
+  }
+  .survey-textarea:focus { border-color:var(--green-mid); background:#fff; }
+
+  @media (max-width: 600px) {
+    .section { padding: 1.4rem 1.2rem; }
+    .header  { padding: 1.5rem 1.2rem; }
+    .header h1 { font-size: 1.4rem; }
+    .info-grid { grid-template-columns: 1fr; }
+    .account-row { grid-template-columns: 1fr; }
+    .pledge-sig-row { grid-template-columns: 1fr; }
+    .edu-table { font-size: 0.72rem; }
+    .submit-section { padding: 1.2rem; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { border: none; border-radius: 0; box-shadow: none; max-width: 100%; }
+    .btn-submit, .add-row-btn, .btn-clear-sig,
+    .submit-section, .sig-status, #sigStatus { display: none !important; }
+    .sig-canvas-wrap { border: 1px solid #999; }
+    .section { padding: 1rem 1.8rem; }
+    .header  { padding: 1.2rem 1.8rem; }
+  }
+
+  #printOverlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 9999;
+    align-items: center; justify-content: center;
+  }
+  #printOverlay.show { display: flex; }
+  .print-card {
+    background: #fff; border-radius: 12px; padding: 2rem 2.5rem;
+    text-align: center; max-width: 360px; width: 90%;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .print-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--green-dark); }
+  .print-card p  { font-size: 0.85rem; color: var(--gray-700); margin-bottom: 1.4rem; line-height: 1.6; }
+  .btn-print {
+    width: 100%; height: 46px; background: var(--green-dark); color: #fff;
+    border: none; border-radius: 8px; font-family: inherit;
+    font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-bottom: 0.6rem;
+  }
+  .btn-print:hover { background: var(--green-mid); }
+</style>
+</head>
+<body>
+
+<div id="printOverlay">
+  <div class="print-card">
+    <h3>✅ 신청이 완료되었습니다</h3>
+    <p>신청 내용이 접수되었습니다.<br>신청서가 자동으로 드라이브에 저장됩니다.</p>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="logo-row">
+      <div class="logo-dot">
+        <svg viewBox="0 0 16 16"><path d="M8 2C5.5 2 3 4 3 7c0 2.5 2 4.5 4 5.5V14h2v-1.5C11 11.5 13 9.5 13 7c0-3-2.5-5-5-5z"/></svg>
+      </div>
+      <span class="logo-name">YONAM COLLEGE · 연암대학교</span>
+    </div>
+    <div class="header-badge">그린바이오 첨단분야 혁신융합대학</div>
+    <h1>그린바이오 첨단분야 혁신융합인재 지원금 신청서</h1>
+    <p class="header-sub">GreenBio Convergence University</p>
+  </div>
+
+  <!-- 섹션 1: 안내문구 -->
+  <div class="notice-section">
+    <h2>그린바이오 첨단분야 혁신융합인재 지원금 지급 안내</h2>
+    <div class="notice-block">
+      <div class="notice-block-title">지급대상</div>
+      <ul>
+        <li data-n="1.">그린바이오 혁신융합대학사업 특성화 및 표준 마이크로디그리 이수자 중 성적우수자</li>
+      </ul>
+    </div>
+
+    <div class="notice-block">
+      <div class="notice-block-title">지급기준</div>
+      <ul>
+        <li data-n="1.">특성화 및 표준 마이크로디그리 이수자</li>
+        <li data-n="2.">마이크로디그리 이수 교과 평점평균 80점 이상(100점 만점 기준)</li>
+        <li data-n="3.">지급금액</li>
+      </ul>
+      <p class="notice-sub-item star">최우수: 1,000,000원 (마이크로디그리 이수 교과 평점평균 90점 이상)</p>
+      <p class="notice-sub-item star">우수: 700,000원 (마이크로디그리 이수 교과 평점평균 80점 이상)</p>
+      <p class="notice-sub-item note">교과목 이수 및 평가 결과에 따라 차등 지급</p>
+      <p class="notice-sub-item note">교육부 지침 변경에 따라 장학금이 아닌 기타소득으로 지급 예정(기타소득세 발생)</p>
+    </div>
+
+    <div class="notice-block">
+      <div class="notice-block-title">제출서류</div>
+      <ul>
+        <li data-n="">그린바이오 첨단분야 혁신융합인재 지원금 신청서</li>
+        <li data-n="2.">신분증 사본</li>
+        <li data-n="3.">통장 사본</li>
+      </ul>
+    </div>
+
+    <hr class="notice-divider">
+
+    <div class="notice-block">
+      <div class="notice-block-title">유의사항</div>
+      <ul>
+        <li data-n="1.">제출 서류 미비 시 이수 지원금 지급이 제한될 수 있습니다.</li>
+        <li data-n="2.">신청 기간 이후에는 접수가 불가하니 기한 내 제출 부탁드립니다.</li>
+        <li data-n="3.">지원금 한도 내에서 지급되며, 신청자가 많을 시 성적 상위자부터 차등 지급됩니다.</li>
+        <li data-n="4.">지급 일정은 신청 마감 후 별도 공지됩니다.</li>
+      </ul>
+    </div>
+
+    <div class="notice-block">
+      <div class="notice-block-title">문의사항</div>
+      <ul>
+        <li data-n="1.">담당 부서: 그린바이오 혁신융합대학사업단</li>
+        <li data-n="2.">연락처: 041-580-1048, 1049, 1219, 5562</li>
+      </ul>
+    </div>
+
+    <p class="notice-closing">그린바이오 산업의 미래를 함께 열어갈 여러분의 많은 관심과 참여를 기대합니다. 감사합니다.</p>
+  </div>
+
+  <!-- 섹션 2: 신청인 정보 -->
+  <div class="section">
+    <div class="section-title">신청인 정보</div>
+    <div class="info-grid">
+      <div class="field">
+        <label>계열 / 학과</label>
+        <select id="dept" onchange="updateMajor()">
+          <option value="">선택해 주세요</option>
+          <option value="스마트축산계열">스마트축산계열</option>
+          <option value="스마트축산학과">스마트축산학과</option>
+          <option value="스마트원예계열">스마트원예계열</option>
+          <option value="스마트원예학과">스마트원예학과</option>
+          <option value="동물보호계열">동물보호계열</option>
+          <option value="동물보호학과">동물보호학과</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>전 공</label>
+        <select id="major" disabled>
+          <option value="">계열/학과를 먼저 선택해 주세요</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>학 년</label>
+        <select id="grade">
+          <option value="">선택</option>
+          <option>1학년</option>
+          <option>2학년</option>
+          <option>3학년</option>
+          <option>4학년</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>연 락 처</label>
+        <input type="tel" id="phone" placeholder="010-0000-0000" maxlength="13" oninput="formatPhone(this)">
+      </div>
+      <div class="field">
+        <label>학 번</label>
+        <input type="text" id="studentId" placeholder="학번 입력">
+      </div>
+      <div class="field">
+        <label>성 명</label>
+        <input type="text" id="name" placeholder="김그린">
+      </div>
+    </div>
+    <!-- 계좌번호 -->
+    <div class="account-row">
+      <div class="field">
+        <label>은 행 명</label>
+        <select id="bankName" onchange="handleBankChange(this)">
+          <option value="">은행 선택</option>
+          <option>신한은행</option>
+          <option>외환은행</option>
+          <option>산업은행</option>
+          <option>기업은행</option>
+          <option>국민은행</option>
+          <option>수협</option>
+          <option>농협</option>
+          <option>우리은행</option>
+          <option>SC제일은행</option>
+          <option>부산은행</option>
+          <option>광주은행</option>
+          <option>제주은행</option>
+          <option>전북은행</option>
+          <option>경남은행</option>
+          <option>새마을금고</option>
+          <option>우체국</option>
+          <option>하나은행</option>
+          <option>케이뱅크</option>
+          <option>카카오뱅크</option>
+          <option>토스뱅크</option>
+          <option value="직접입력">직접 입력</option>
+        </select>
+        <input type="text" id="bankNameDirect" placeholder="은행명 직접 입력"
+          style="display:none; margin-top:0.4rem; height:40px; padding:0 0.9rem;
+          border:1px solid var(--border); border-radius:4px; font-family:inherit;
+          font-size:0.9rem; color:var(--text); background:#fff; outline:none; width:100%;">
+      </div>
+      <div class="field">
+        <label>계 좌 번 호</label>
+        <input type="text" id="accountNum" placeholder="계좌번호 입력">
+      </div>
+    </div>
+    <div style="margin-top:0.8rem;">
+      <div class="field">
+        <label>예 금 주</label>
+        <input type="text" id="accountHolder" placeholder="예금주명">
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션 3: 교육 이수 사항 -->
+  <div class="section">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.2rem;">
+      <div class="section-title" style="margin-bottom:0; flex:1;">교육 이수 사항</div>
+      <a href="https://script.google.com/macros/s/AKfycbxF_Svw-Fn2-XUeRNHIPO53KhfWS5lXVYhGGmFEUYp3OjZt1TKrPcf1xUyxrPjEwxPE/exec?mode=student"
+         target="_blank" rel="noopener noreferrer" class="lookup-btn" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.78rem;font-weight:500;color:var(--green-dark);background:var(--green-light);border:1px solid var(--green-accent);border-radius:5px;padding:0.38rem 0.85rem;text-decoration:none;white-space:nowrap;transition:background 0.15s,color 0.15s;flex-shrink:0;">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        나의 이수 현황 조회
+      </a>
+    </div>
+    <div class="edu-table-wrap">
+    <table class="edu-table">
+      <thead>
+        <tr>
+          <th style="width:26px">No.</th>
+          <th style="width:40px">학년도</th>
+          <th style="width:32px">학기</th>
+          <th style="width:130px">마이크로디그리명</th>
+          <th style="width:150px">교과목명</th>
+          <th style="width:30px">취득<br>학점</th>
+          <th style="width:30px">평가<br>점수</th>
+          <th style="width:30px">평가<br>등급</th>
+        </tr>
+      </thead>
+      <tbody id="eduBody"></tbody>
+    </table>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.7rem;">
+      <button class="add-row-btn" style="margin-top:0;" onclick="addEduRow()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        이수과목 행 추가
+      </button>
+      <button class="add-row-btn" style="margin-top:0; color:#c0392b; border-color:#e8a0a0;" onclick="removeLastEduRow()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        이수과목 행 삭제
+      </button>
+    </div>
+  </div>
+
+  <!-- 섹션 4: 제출 서류 업로드 -->
+  <div class="section">
+    <div class="section-title">제출 서류 업로드</div>
+    <div class="file-upload-group">
+      <div class="file-upload-item">
+        <label>신분증 사본 *</label>
+        <label class="file-upload-btn" id="idCardBtn">
+          <input type="file" id="idCard" accept="image/*,.pdf" onchange="showFileName(this,'idCardName','idCardBtn')">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          파일 선택 (이미지 또는 PDF)
+        </label>
+        <div class="file-name-row" id="idCardName" style="display:none;">
+          <span class="file-name-text"></span>
+          <button type="button" class="file-delete-btn" onclick="clearFile('idCard','idCardName','idCardBtn')">✕ 삭제</button>
+        </div>
+      </div>
+      <div class="file-upload-item">
+        <label>통장 사본 *</label>
+        <label class="file-upload-btn" id="bankBookBtn">
+          <input type="file" id="bankBook" accept="image/*,.pdf" onchange="showFileName(this,'bankBookName','bankBookBtn')">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          파일 선택 (이미지 또는 PDF)
+        </label>
+        <div class="file-name-row" id="bankBookName" style="display:none;">
+          <span class="file-name-text"></span>
+          <button type="button" class="file-delete-btn" onclick="clearFile('bankBook','bankBookName','bankBookBtn')">✕ 삭제</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션 5: 개인정보 수집·이용 동의 -->
+  <div class="section">
+    <div class="section-title">개인정보 수집·이용 동의</div>
+    <div class="consent-box">
+      <p style="margin-bottom:0.7rem; line-height:1.75;">연암대학교 그린바이오 첨단분야 혁신융합대학 사업단(이하 COSS 사업단)은 구성원의 개인정보보호를 위해 구성원이 COSS 사업단에 제공한 개인정보가 보호받을 수 있도록 최선을 다하고 있습니다. 귀하의 정보는 동의 없이 공개되지 않으며, 개인정보보호정책에 의해 보호받고 있습니다.</p>
+
+      <p class="consent-heading">Ⅰ. 개인정보 수집·이용 동의</p>
+      <p style="margin-bottom:0.6rem;">COSS 사업단에서는 학점교류와 관련한 서비스 제공을 위한 필수정보로 다음의 정보를 수집하고 있습니다. 정보주체는 개인정보의 수집·이용목적에 대한 동의를 거부할 수 있으며, 동의 거부 시 이수 지원금, 이수증 발급 등 관련 서비스를 이용할 수 없습니다.</p>
+
+      <p class="consent-sub">▶ 개인정보 수집·이용 목적</p>
+      <p class="consent-item">- 이수 지원금 지급 및 이수증 발급</p>
+
+      <p class="consent-sub">▶ 수집하는 개인정보 항목</p>
+      <p class="consent-item">- 학과, 학년, 학번, 성명, 연락처, 성적, 주민등록번호, 계좌번호</p>
+
+      <p class="consent-sub">▶ 개인정보 보유 및 이용기간</p>
+      <p class="consent-item">- 수집된 개인정보는 수집목적 달성 시까지 보관하며, 해당 기간이 경과하면 즉시 안전하게 파기됩니다. 단, 법령에 의해 별도 보관이 요구되는 경우 해당 법령에 따릅니다.</p>
+
+      <p class="consent-heading" style="margin-top:0.8rem;">Ⅱ. 동의 거부 권리 및 불이익</p>
+      <p>귀하는 개인정보 수집 및 이용에 대한 동의를 거부할 권리가 있습니다. 다만, 동의를 거부할 경우 수강신청 및 관련 서비스 제공에 제한이 있을 수 있습니다.</p>
+
+      <p style="margin-top:0.8rem; font-weight:600;">상기 본인은 개인정보 수집·이용 및 제3자 제공 등에 대한 내용을 숙지하고 이해하였으며, 동의하십니까?</p>
+
+      <div class="consent-check">
+        <label><input type="radio" name="consent" value="agree" id="consentYes"> 동의합니다</label>
+        <label><input type="radio" name="consent" value="disagree"> 동의하지 않습니다</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션 6: 서약서 -->
+  <div class="section">
+    
+
+    <div style="display:flex; justify-content:center; margin:1.4rem 0;">
+      <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.95rem; font-weight:500; color:var(--text);">
+        <input type="text" id="year" value="2026" maxlength="4"
+          style="width:52px; border:none; border-bottom:1.5px solid var(--border); background:transparent;
+                 font-family:inherit; font-size:0.95rem; font-weight:500; text-align:center; outline:none; padding:2px 0; color:var(--text);">
+        <span>년</span>
+        <input type="text" id="month" placeholder="월" maxlength="2"
+          style="width:32px; border:none; border-bottom:1.5px solid var(--border); background:transparent;
+                 font-family:inherit; font-size:0.95rem; font-weight:500; text-align:center; outline:none; padding:2px 0; color:var(--text);">
+        <span>월</span>
+        <input type="text" id="day" placeholder="일" maxlength="2"
+          style="width:32px; border:none; border-bottom:1.5px solid var(--border); background:transparent;
+                 font-family:inherit; font-size:0.95rem; font-weight:500; text-align:center; outline:none; padding:2px 0; color:var(--text);">
+        <span>일</span>
+      </div>
+    </div>
+
+    <div class="pledge-sig-row">
+      <div class="pledge-name-box">
+        <span class="pledge-name-label">신청인</span>
+        <span class="pledge-name-value" id="pledgeName">—</span>
+      </div>
+      <div class="pledge-sig-box">
+        <span class="pledge-sig-label">서명</span>
+        <div class="sig-canvas-wrap" style="flex:1;">
+          <canvas id="sigCanvas"></canvas>
+          <div class="sig-placeholder" id="sigPlaceholder">전자서명</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:0.5rem;">
+      <span class="sig-status" id="sigStatus"></span>
+      <button class="btn-clear-sig" onclick="clearSig()">서명 지우기</button>
+    </div>
+
+    <div style="margin-top:1.4rem; padding-top:1rem; border-top:1px solid var(--gray-200);">
+      <p style="font-size:1.15rem; color:var(--gray-700); font-weight:700; text-align:left;">
+        연암대학교 그린바이오 혁신융합대학사업단장 귀하
+      </p>
+    </div>
+  </div>
+
+  <!-- 제출 -->
+  <div class="submit-section">
+    <button class="btn-submit" id="submitBtn" onclick="submitForm()">신청서 제출</button>
+    <div class="status-msg" id="statusMsg"></div>
+    <p style="font-size:0.74rem; color:var(--gray-400); text-align:center;">제출 전 모든 항목과 서명을 확인해 주세요</p>
+  </div>
+
+</div><!-- .page -->
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6mEkJhsbot1GA3gr6AUFqM14z7-Y6xreMhWSEHWL9qZGdsyjhZgw2QCS4bGDt2wAixg/exec";
+
+/* ─── 전공 드롭다운 연동 ─── */
+const majorMap = {
+  '스마트축산계열': ['낙농한우전공','양돈양계전공','축산전공','축산산업전공','계열(학부)공통'],
+  '스마트축산학과': ['계열(학부)공통'],
+  '스마트원예계열': ['스마트팜전공','원예전공','환경조경전공','플로리스트리전공','가드닝전공','스마트팜전공(융합)','스마트원예산업전공','계열(학부)공통'],
+  '스마트원예학과': ['계열(학부)공통'],
+  '동물보호계열':  ['동물보호전공','반려동물전공','동물보건학과','반려동물학과','계열(학부)공통'],
+  '동물보호학과':  ['계열(학부)공통'],
+};
+
+function updateMajor() {
+  const dept = document.getElementById('dept').value;
+  const majorSel = document.getElementById('major');
+  majorSel.innerHTML = '';
+  if (!dept) {
+    majorSel.innerHTML = '<option value="">계열/학과를 먼저 선택해 주세요</option>';
+    majorSel.disabled = true; return;
+  }
+  const opts = majorMap[dept] || [];
+  const ph = document.createElement('option'); ph.value=''; ph.textContent='전공 선택';
+  majorSel.appendChild(ph);
+  opts.forEach(m => { const o=document.createElement('option'); o.value=m; o.textContent=m; majorSel.appendChild(o); });
+  majorSel.disabled = false;
+  if (opts.length === 1) majorSel.value = opts[0];
+}
+
+/* ─── 연락처 자동 하이픈 ─── */
+function formatPhone(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,11);
+  if (v.length<=3) el.value=v;
+  else if (v.length<=7) el.value=v.slice(0,3)+'-'+v.slice(3);
+  else el.value=v.slice(0,3)+'-'+v.slice(3,7)+'-'+v.slice(7);
+}
+
+/* ─── 성명 → 서약서 연동 ─── */
+document.getElementById('name').addEventListener('input', function() {
+  document.getElementById('pledgeName').textContent = this.value.trim() || '—';
+});
+
+document.getElementById('studentId').addEventListener('input', function() {
+  updateMdByStudentId();
+});
+
+/* ─── 파일명 표시 / 삭제 ─── */
+function showFileName(input, displayId, btnId) {
+  const file = input.files[0];
+  const row  = document.getElementById(displayId);
+  if (file) {
+    row.querySelector('.file-name-text').textContent = file.name;
+    row.style.display = 'flex';
+    document.getElementById(btnId).style.display = 'none';
+  }
+}
+function clearFile(inputId, displayId, btnId) {
+  const input = document.getElementById(inputId);
+  input.value = '';
+  const row = document.getElementById(displayId);
+  row.querySelector('.file-name-text').textContent = '';
+  row.style.display = 'none';
+  document.getElementById(btnId).style.display = 'flex';
+}
+
+/* ─── 은행 직접입력 핸들러 ─── */
+function handleBankChange(sel) {
+  const direct = document.getElementById('bankNameDirect');
+  direct.style.display = sel.value === '직접입력' ? 'block' : 'none';
+  if (sel.value !== '직접입력') direct.value = '';
+}
+
+/* ─── 마이크로디그리 데이터 ─── */
+// 25학번까지 특성화
+const MD_25 = [
+  { name:'디지털농업(데이터)', subjects:['기초통계','데이터분석기법','축산데이터분석','스마트팜전기전자기초','스마트팜기초1(전기전자)','데이터수집시스템'] },
+  { name:'디지털농업(연암리빙랩)', subjects:['Adventure Design','과제형현장실습','과제형현장실무','과제형현장벤치마킹','캡스톤디자인'] },
+  { name:'디지털농업(원예시스템)', subjects:['스마트농업시설구축이해','스마트팜구축(융합)','농업기계','스마트팜운영관리','스마트팜운영(융합)','스마트농기계','수직농장','스마트팜에너지관리'] },
+  { name:'디지털농업(원예작물재배)', subjects:['식물학','채소재배기초','과수재배기초','종자생산관리','화훼재배','농산물수확후관리'] },
+  { name:'디지털원예생산관리(초급)', subjects:['공정육묘관리','공정묘생산관리(융합)','지상부환경관리','지상부복합환경관리','작물병충해관리기초','지하부환경관리','지하부환경관리(융합)','스마트팜실습','작물생육데이터관리'] },
+  { name:'디지털원예생산관리(중급)', subjects:['지상부환경관리의이해와적용','작물재배생리','스마트팜빅데이터의이해','노지스마트팜의이해','작물정보계측','그린바이오현미경실습','식물과기후변화'] },
+  { name:'디지털원예생산관리(고급)', subjects:['스마트식물보호캡스톤디자인','토경재배캡스톤디자인','수경재배캡스톤디자인','기후변화대응농업','원예작물디지털육종캡스톤디자인','스마트저장유통기술','품종개량:식물유전자의비밀'] },
+  { name:'친환경축산(초급)', subjects:['양계스마트사양관리','양돈스마트사양관리','사료학및실습','가축번식학','동물번식학','축산실무기초','스마트낙농유가공및유산균과학','그린바이오산업과가치창출'] },
+  { name:'친환경축산(중급)', subjects:['한우스마트사양관리','낙농스마트사양관리','가축인공수정','가축데이터관리','농업로봇공학','그린바이오생명공학개론'] },
+  { name:'친환경축산(고급)', subjects:['축산물품질과위생','사료배합가공','고품질축산물생산','친환경축산','그린바이오비즈니스'] },
+];
+
+// 26학번부터 특성화
+const MD_26 = [
+  { name:'디지털농업(데이터)', subjects:['기초통계','스마트팜전기전자기초','데이터수집시스템','데이터분석기법','가축데이터분석','AI바이오프로그래밍','농업용빅데이터분석의기초'] },
+  { name:'디지털농업(연암리빙랩)', subjects:['Adventure Design','과제형현장실습','과제형현장실무','과제형현장벤치마킹','캡스톤디자인'] },
+  { name:'디지털농업(원예시스템)', subjects:['농업기계','스마트농업시설구축이해','스마트팜운영관리','스마트농기계','수직농장','스마트팜에너지관리','그린생산시스템과산업의이해','첨단농업기계공학의기초'] },
+  { name:'디지털농업(원예작물재배)', subjects:['식물학','채소재배기초','과수재배기초','종자생산관리','화훼재배','농산물수확후관리','스마트식품가공시스템','스마트저장유통기술'] },
+  { name:'디지털원예생산관리(초급)', subjects:['공정육묘관리','지상부환경관리','작물병충해관리기초','지하부환경관리','스마트팜실습','작물생육데이터관리','그린바이오산업과가치창출','그린바이오시스템개론'] },
+  { name:'디지털원예생산관리(중급)', subjects:['지상부환경관리의이해와적용','작물재배생리','노지스마트팜의이해','스마트팜빅데이터의이해','작물정보계측','그린바이오생명공학개론','식물과기후변화'] },
+  { name:'디지털원예생산관리(고급)', subjects:['스마트식물보호캡스톤디자인','토경재배캡스톤디자인','기후변화대응농업','원예작물디지털육종캡스톤디자인','수경재배캡스톤디자인','표현체데이터분석및활용','그린바이오현미경실습','품종개량:식물유전자의비밀'] },
+  { name:'친환경축산(양돈양계초급)', subjects:['양계스마트사양관리','양돈스마트사양관리','사료학및실습','가축번식학','그린바이오산업과가치창출','농장동물행동복지와스트레스'] },
+  { name:'친환경축산(낙농한우초급)', subjects:['한우스마트사양관리','낙농스마트사양관리','가축인공수정','대가축위생질병관리','그린바이오와지속가능축산','스마트낙농유가공및유산균과학'] },
+  { name:'친환경축산(산업)', subjects:['축산실무기초','축산실무심화','가축사양기초ICT','가축사양심화ICT','바이오신기술','그린바이오와지속가능축산'] },
+  { name:'친환경축산(ICT)', subjects:['가축데이터관리','대가축시설환경관리','가축분뇨ICT환경관리','중소가축ICT시설환경관리','미래농림축산식품과학응용및실습','첨단농업기계공학의기초'] },
+  { name:'친환경축산물생산', subjects:['축산물품질과위생','축산미생물학','사료배합가공','친환경축산','고품질축산물생산','친환경농업현장관리기술','경제동물과반려동물학'] },
+  { name:'친환경축산경영', subjects:['축산경영및진단','전자상거래','축산회계','식육마케팅','그린바이오비즈니스'] },
+];
+
+// 표준(공유) MD
+const MD_STD = [
+  { name:'디지털그린바이오테크소재입문', subjects:['그린바이오현미경개론','그린바이오소재개론','바이오세라피개론','식물병원미생물학','식물분자생물학개론','식물생산과학입문','의공학기초와입문','그린바이오생명공학개론'] },
+  { name:'디지털그린바이오테크소재응용', subjects:['품종개량:식물유전자의비밀','바이오신기술','AI바이오프로그래밍','그린바이오현미경실습','의생명소재활용의기초','천연물소재응용의기초','표현체데이터분석및활용'] },
+  { name:'디지털그린바이오테크소재심화', subjects:['바이오신기술활용','다물리환경시뮬레이션','다중오믹스및NGS분석','생명정보로보는미생물','컴퓨터로보는식물생명공학','세포농업과오가노이드플랫폼','농생명데이터활용'] },
+  { name:'그린바이오파운드리입문', subjects:['친환경고분자개론','농업용빅데이터분석의기초','그린생산시스템과산업의이해','그린바이오식품생산','그린바이오시스템개론','로봇공학입문','첨단농업기계공학의기초'] },
+  { name:'그린바이오파운드리응용', subjects:['스마트식품가공시스템','그린바이오비즈니스','친환경고분자공정','식품의혁신:푸드테크','그린바이오신소재학','스마트저장유통기술','유전자조작기술:먹거리부터의약품까지'] },
+  { name:'그린바이오파운드리심화', subjects:['미래농림축산식품과학응용및실습','구조기반식품단백질공학','그린바이오화훼치유정원','식품대사체학','식품마이크로바이옴학','푸드테크학','농업로봇공학'] },
+  { name:'그린바이오에코시스템입문', subjects:['스마트산림방식학','그린포레스트자원학','그린바이오산업과가치창출','목재물리역학개론','기후변화와농업정책','생물자원에너지학개론','식물과기후변화'] },
+  { name:'그린바이오에코시스템응용', subjects:['식생원탐사','셀룰로오스화학소재기술','작물정보계측','기후변화대응그린인프라설계','식물·환경미생물학','기후변화산림생태계영향평가','자원순환과농업비즈니스'] },
+  { name:'그린바이오에코시스템심화', subjects:['생태산업경제','목질계바이오매스전환기술','원격탐사와생태계관리','그린바이오캡스톤프로젝트','기후변화적응계획','훼손산림생태계복원및관리','지역환경보전공학'] },
+  { name:'그린바이오스마트파밍입문', subjects:['동물세포공학입문','스마트양돈실무','스마트한우실무','스마트팜작물보호','스마트팜환경관리','스마트팜작물재배실습','첨단양돈실무','첨단한우실무'] },
+  { name:'그린바이오스마트파밍응용', subjects:['그린바이오와지속가능축산','스마트낙농실무','스마트양계실무','스마트팜데이터수집시스템','스마트팜시설구축','첨단낙농실무','첨단양계실무'] },
+  { name:'그린바이오스마트파밍심화', subjects:['스마트낙농유가공및유산균과학','농장동물행동복지와스트레스','경제동물과반려동물학','스마트팜영양관리','극한환경농업','식물모델링및시뮬레이션','친환경농업현장관리기술'] },
+];
+
+// 학번에 따라 적용 데이터 결정 (표준은 항상 포함)
+let MD_DATA = [...MD_STD];
+
+function updateMdByStudentId() {
+  const sid = document.getElementById('studentId').value.trim();
+  const prefix = parseInt(sid.slice(0, 2), 10);
+  const spec = (!isNaN(prefix) && prefix >= 26) ? MD_26 : MD_25;
+  MD_DATA = [...spec, ...MD_STD];
+  // 기존 행 드롭다운 갱신
+  document.querySelectorAll('#eduBody tr').forEach(tr => {
+    const mdSel = tr.querySelector('.auto-md');
+    if (!mdSel) return;
+    if (!sid) {
+      mdSel.disabled = true;
+      mdSel.innerHTML = '<option value="">학번 입력 후 선택</option>';
+      const subSel = tr.querySelector('.td-select:not(.semester-input):not(.auto-md)');
+      if (subSel) subSel.innerHTML = '<option value="">교과목명 선택</option>';
+      return;
+    }
+    mdSel.disabled = false;
+    const curMd  = mdSel.value;
+    mdSel.innerHTML = buildMdOptions();
+    mdSel.value = curMd;
+    // 교과목도 갱신
+    const subSel = tr.querySelector('.td-select:not(.semester-input):not(.auto-md)');
+    if (subSel) {
+      const found = MD_DATA.find(m => m.name === mdSel.value);
+      subSel.innerHTML = found
+        ? '<option value="">교과목명 선택</option>' + found.subjects.map(s=>`<option value="${s}">${subjectLabel(s)}</option>`).join('')
+        : '<option value="">교과목명 선택</option>';
+    }
+  });
+}
+
+/* ─── 타대학 교과목 맵 ─── */
+const EXTERNAL_UNIV = {
+  'AI바이오프로그래밍':'경희대','농업용빅데이터분석의기초':'경희대','식물과기후변화':'경희대',
+  '품종개량:식물유전자의비밀':'경희대','의생명소재활용의기초':'경희대','천연물소재응용의기초':'경희대',
+  '생명정보로보는미생물':'경희대','식품의혁신:푸드테크':'경희대','유전자조작기술:먹거리부터의약품까지':'경희대','식생원탐사':'경희대',
+  '작물정보계측':'서울대','그린바이오현미경실습':'서울대','스마트저장유통기술':'서울대',
+  '그린바이오생명공학개론':'서울대','스마트낙농유가공및유산균과학':'서울대','농업로봇공학':'서울대',
+  '그린바이오비즈니스':'서울대','경제동물과반려동물학':'서울대','그린바이오현미경개론':'서울대',
+  '식물병원미생물학':'서울대','다물리환경시뮬레이션':'서울대','친환경고분자개론':'서울대',
+  '친환경고분자공정':'서울대','구조기반식품단백질공학':'서울대','식품대사체학':'서울대',
+  '식품마이크로바이옴학':'서울대','푸드테크학':'서울대','스마트산림방식학':'서울대',
+  '목재물리역학개론':'서울대','기후변화대응그린인프라설계':'서울대','기후변화산림생태계영향평가':'서울대',
+  '원격탐사와생태계관리':'서울대','훼손산림생태계복원및관리':'서울대','동물세포공학입문':'서울대',
+  '식물모델링및시뮬레이션':'서울대',
+  '첨단농업기계공학의기초':'전남대','그린바이오시스템개론':'전남대','농장동물행동복지와스트레스':'전남대',
+  '그린바이오소재개론':'전남대','식물분자생물학개론':'전남대','의공학기초와입문':'전남대',
+  '로봇공학입문':'전남대','그린바이오신소재학':'전남대','생물자원에너지학개론':'전남대',
+  '그린생산시스템과산업의이해':'충남대','스마트식품가공시스템':'충남대','그린바이오산업과가치창출':'충남대',
+  '표현체데이터분석및활용':'충남대','그린바이오와지속가능축산':'충남대','바이오신기술':'충남대',
+  '미래농림축산식품과학응용및실습':'충남대','친환경농업현장관리기술':'충남대','바이오세라피개론':'충남대',
+  '식물생산과학입문':'충남대','바이오신기술활용':'충남대','다중오믹스및NGS분석':'충남대',
+  '컴퓨터로보는식물생명공학':'충남대','세포농업과오가노이드플랫폼':'충남대','농생명데이터활용':'충남대',
+  '그린바이오식품생산':'충남대','그린바이오화훼치유정원':'충남대','그린포레스트자원학':'충남대',
+  '기후변화와농업정책':'충남대','셀룰로오스화학소재기술':'충남대','식물·환경미생물학':'충남대',
+  '자원순환과농업비즈니스':'충남대','생태산업경제':'충남대','목질계바이오매스전환기술':'충남대',
+  '그린바이오캡스톤프로젝트':'충남대','기후변화적응계획':'충남대','지역환경보전공학':'충남대',
+};
+
+function subjectLabel(s) {
+  const univ = EXTERNAL_UNIV[s];
+  return univ ? `(${univ}) ${s}` : s;
+}
+
+function buildMdOptions() {
+  if (MD_DATA.length === 0) return '<option value="">마이크로디그리명 선택</option>';
+  const stdNames = MD_STD.map(s => s.name);
+  const spec = MD_DATA.filter(m => !stdNames.includes(m.name));
+  const std  = MD_DATA.filter(m =>  stdNames.includes(m.name));
+  const specOpts = spec.map(m => `<option value="${m.name}">(특성화) ${m.name}</option>`).join('');
+  const stdOpts  = std.map(m  => `<option value="${m.name}">(표준) ${m.name}</option>`).join('');
+  return '<option value="">마이크로디그리명 선택</option>' + specOpts + stdOpts;
+}
+
+function onMdChange(sel) {
+  const tr = sel.closest('tr');
+  const subjectSel = tr.querySelector('.td-select:not(.semester-input):not(.auto-md)');
+  const found = MD_DATA.find(m => m.name === sel.value);
+  if (!subjectSel) return;
+  subjectSel.innerHTML = found
+    ? '<option value="">교과목명 선택</option>' + found.subjects.map(s => `<option value="${s}">${subjectLabel(s)}</option>`).join('')
+    : buildSubjectOptions();
+}
+
+/* ─── 교과목 데이터 (추후 업데이트) ─── */
+const SUBJECT_DATA = [];
+
+function buildSubjectOptions() {
+  if (SUBJECT_DATA.length === 0) return '<option value="">교과목명 선택</option>';
+  return '<option value="">교과목명 선택</option>' + SUBJECT_DATA.map(s=>`<option value="${s.name}">${s.name}</option>`).join('');
+}
+
+function onSubjectChange(sel) {
+  const tr = sel.closest('tr');
+  const creditCell = tr.querySelector('.auto-credits');
+  const found = SUBJECT_DATA.find(s => s.name === sel.value);
+  creditCell.value = found ? found.credits : '';
+  updateGradeField(tr, 'other');
+}
+
+/* ─── 등급 자동 계산 ─── */
+function scoreToGrade(score) {
+  const s = parseFloat(score);
+  if (isNaN(s)) return '';
+  if (s>=95) return 'A+'; if (s>=90) return 'A';
+  if (s>=85) return 'B+'; if (s>=80) return 'B';
+  if (s>=75) return 'C+'; if (s>=70) return 'C';
+  if (s>=65) return 'D+'; if (s>=60) return 'D';
+  return 'F';
+}
+function updateGradeField(tr, univ) {
+  const g = tr.querySelector('.grade-input-auto');
+  if (!g) return;
+  g.readOnly = true;
+  g.style.background = 'var(--gray-100)';
+  g.style.color = 'var(--gray-700)';
+}
+function onScoreInput(input) {
+  const tr = input.closest('tr');
+  const g = tr.querySelector('.grade-input-auto');
+  if (g) g.value = scoreToGrade(input.value);
+}
+
+/* ─── 이수사항 행 추가/삭제 ─── */
+let rowCount = 0;
+function addEduRow() {
+  rowCount++;
+  const tbody = document.getElementById('eduBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td class="row-num">${rowCount}</td>
+    <td><input type="text" class="period-input year-input" value="2026" readonly style="background:var(--gray-100);color:var(--gray-700);"></td>
+    <td>
+      <select class="td-select semester-input">
+        <option value="">학기</option>
+        <option>1</option><option>하계</option><option>2</option><option>동계</option>
+      </select>
+    </td>
+    <td><select class="td-select auto-md" onchange="onMdChange(this)" disabled><option value="">학번 입력 후 선택</option></select></td>
+    <td><select class="td-select" onchange="onSubjectChange(this)">${buildSubjectOptions()}</select></td>
+    <td><input type="text" class="auto-credits grade-input" placeholder="-" readonly style="background:var(--gray-100);color:var(--gray-700);"></td>
+    <td><input type="text" class="grade-input score-input" placeholder="점수" oninput="onScoreInput(this)"></td>
+    <td><input type="text" class="grade-input grade-input-auto" placeholder="-" readonly style="background:var(--gray-100);color:var(--gray-700);"></td>
+  `;
+  tbody.appendChild(tr);
+}
+for(let i=0;i<3;i++) addEduRow();
+
+function removeLastEduRow() {
+  const tbody = document.getElementById('eduBody');
+  if (tbody.rows.length > 1) {
+    tbody.deleteRow(tbody.rows.length-1); rowCount--;
+  } else {
+    const row = tbody.rows[0];
+    row.querySelectorAll('input').forEach(i=>i.value='');
+    row.querySelectorAll('select').forEach(s=>s.selectedIndex=0);
+  }
+}
+
+/* ─── 전자서명 ─── */
+const canvas = document.getElementById('sigCanvas');
+const ctx = canvas.getContext('2d');
+let hasSig = false;
+function resizeCanvas() {
+  const wrap = canvas.parentElement;
+  canvas.width = wrap.offsetWidth;
+  canvas.height = wrap.offsetHeight || 52;
+}
+resizeCanvas();
+window.addEventListener('resize', () => { resizeCanvas(); clearSig(true); });
+ctx.lineWidth=2.4; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#1c2420';
+let drawing=false;
+function getPos(e) {
+  const r=canvas.getBoundingClientRect();
+  const scaleX=canvas.width/r.width, scaleY=canvas.height/r.height;
+  const src=e.touches?e.touches[0]:e;
+  return {x:(src.clientX-r.left)*scaleX, y:(src.clientY-r.top)*scaleY};
+}
+canvas.addEventListener('mousedown',e=>{drawing=true;const p=getPos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
+canvas.addEventListener('mousemove',e=>{if(!drawing)return;const p=getPos(e);ctx.lineTo(p.x,p.y);ctx.stroke();onSigDrawn();});
+canvas.addEventListener('mouseup',()=>drawing=false);
+canvas.addEventListener('mouseleave',()=>drawing=false);
+canvas.addEventListener('touchstart',e=>{e.preventDefault();drawing=true;const p=getPos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);},{passive:false});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;const p=getPos(e);ctx.lineTo(p.x,p.y);ctx.stroke();onSigDrawn();},{passive:false});
+canvas.addEventListener('touchend',()=>drawing=false);
+function onSigDrawn() {
+  if (!hasSig) { hasSig=true; document.getElementById('sigPlaceholder').style.opacity='0'; document.getElementById('sigStatus').textContent='서명이 입력되었습니다 ✓'; }
+}
+function clearSig(silent) {
+  ctx.clearRect(0,0,canvas.width,canvas.height); hasSig=false;
+  document.getElementById('sigPlaceholder').style.opacity='0.25';
+  if(!silent) document.getElementById('sigStatus').textContent='';
+}
+
+/* ─── 유효성 검사 ─── */
+function validateForm() {
+  const errors = [];
+  if (!document.getElementById('dept').value) errors.push('계열/학과');
+  if (!document.getElementById('studentId').value.trim()) errors.push('학번');
+  if (!document.getElementById('name').value.trim()) errors.push('성명');
+  if (!document.getElementById('phone').value.trim()) errors.push('연락처');
+  if (!document.getElementById('bankName').value.trim()) errors.push('은행명');
+  if (!document.getElementById('accountNum').value.trim()) errors.push('계좌번호');
+  if (!document.querySelector('input[name="consent"]:checked')) errors.push('개인정보 동의');
+  if (!document.getElementById('month').value) errors.push('제출 월');
+  if (!document.getElementById('day').value) errors.push('제출 일');
+  if (!hasSig) errors.push('전자서명');
+  return errors;
+}
+
+/* ─── 파일 to base64 ─── */
+function toBase64(file) {
+  return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); });
+}
+
+/* ─── 제출 ─── */
+async function submitForm() {
+  const errors = validateForm();
+  const statusEl = document.getElementById('statusMsg');
+  if (errors.length > 0) {
+    statusEl.textContent = '누락 항목: ' + errors.join(', ');
+    statusEl.className = 'status-msg error'; return;
+  }
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  statusEl.textContent = '⏳ 데이터 수집 중...';
+  statusEl.className = 'status-msg';
+
+  // 서명 고정
+  const sigDataUrl = canvas.toDataURL('image/png');
+  const sigImg = document.createElement('img');
+  sigImg.src = sigDataUrl;
+  sigImg.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block;';
+  canvas.parentElement.insertBefore(sigImg, canvas);
+  canvas.style.display = 'none';
+
+  // 이수 데이터
+  const eduData = [];
+  document.querySelectorAll('#eduBody tr').forEach((tr,i)=>{
+    const year     = tr.querySelector('.year-input')?.value || '';
+    const semester = tr.querySelector('.semester-input')?.value || '';
+    const period   = year && semester ? `${year}-${semester}` : (year||semester);
+    const md       = tr.querySelector('.auto-md')?.value || '';
+    const subject  = tr.querySelector('.td-select:not(.semester-input)')?.value || '';
+    const credits  = tr.querySelector('.auto-credits')?.value || '';
+    const inputs   = tr.querySelectorAll('.grade-input:not(.auto-credits)');
+    const score    = inputs[0]?.value || '';
+    const grade    = inputs[1]?.value || '';
+    if (period||subject||md) eduData.push({no:i+1,period,md,subject,credits,score,grade});
+  });
+
+  // 파일 base64
+  const idFile   = document.getElementById('idCard').files[0];
+  const bankFile = document.getElementById('bankBook').files[0];
+  const idB64    = idFile   ? await toBase64(idFile)   : '';
+  const bankB64  = bankFile ? await toBase64(bankFile) : '';
+
+  const payload = {
+    dept: document.getElementById('dept').value,
+    major: document.getElementById('major').value,
+    grade: document.getElementById('grade').value,
+    studentId: document.getElementById('studentId').value.trim(),
+    name: document.getElementById('name').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    bankName: (document.getElementById('bankName').value === '직접입력'
+      ? document.getElementById('bankNameDirect').value.trim()
+      : document.getElementById('bankName').value.trim()),
+    accountNum: document.getElementById('accountNum').value.trim(),
+    accountHolder: document.getElementById('accountHolder').value.trim(),
+    consent: document.querySelector('input[name="consent"]:checked').value,
+    year: document.getElementById('year').value,
+    month: document.getElementById('month').value,
+    day: document.getElementById('day').value,
+    eduData: JSON.stringify(eduData),
+    signature: sigDataUrl,
+    idCard: idB64,
+    bankBook: bankB64,
+    sq1:  document.querySelector('input[name="sq1"]:checked')?.value  || '',
+    sq2:  document.querySelector('input[name="sq2"]:checked')?.value  || '',
+    sq3:  document.querySelector('input[name="sq3"]:checked')?.value  || '',
+    sq4:  document.querySelector('input[name="sq4"]:checked')?.value  || '',
+    sq5:  document.getElementById('sq5')?.value  || '',
+    sq6:  document.querySelector('input[name="sq6"]:checked')?.value  || '',
+    sq7:  document.querySelector('input[name="sq7"]:checked')?.value  || '',
+    sq8:  document.querySelector('input[name="sq8"]:checked')?.value  || '',
+    sq9:  document.querySelector('input[name="sq9"]:checked')?.value  || '',
+    sq10: document.getElementById('sq10')?.value || '',
+  };
+
+  try {
+    statusEl.textContent = '⏳ PDF 생성 중...';
+    const pageEl = document.querySelector('.page');
+    const hideEls = document.querySelectorAll('.submit-section, .add-row-btn, .btn-clear-sig, .lookup-btn, #sigStatus, .sig-status');
+    hideEls.forEach(el=>el.style.setProperty('display','none','important'));
+
+    const replacedEls = [];
+    pageEl.querySelectorAll('input:not([type=radio]):not([type=file]), select').forEach(el=>{
+      const val = el.tagName==='SELECT'
+        ? (el.options[el.selectedIndex]?.text||'')
+        : (el.value||el.placeholder||'');
+      const div = document.createElement('div');
+      div.textContent = val;
+      const isEduCell = el.closest('#eduBody') !== null;
+      div.style.cssText = `
+        height:${el.offsetHeight}px; width:100%;
+        padding:0 0.9rem; border:1px solid var(--border,#d4d4d0);
+        border-radius:4px; font-family:inherit;
+        font-size:${getComputedStyle(el).fontSize};
+        color:var(--text,#1a1a1a); background:${getComputedStyle(el).backgroundColor};
+        box-sizing:border-box; display:flex; align-items:center;
+        justify-content:${isEduCell?'center':'flex-start'};
+        white-space:nowrap; overflow:hidden;
+      `;
+      el.parentNode.insertBefore(div,el); el.style.display='none';
+      replacedEls.push({el,div});
+    });
+
+    const origWidth = pageEl.style.width, origMax = pageEl.style.maxWidth;
+    pageEl.style.width = '760px'; pageEl.style.maxWidth = '760px';
+
+    const cvs = await html2canvas(pageEl, {
+      scale:2, useCORS:true, allowTaint:true,
+      backgroundColor:'#ffffff', logging:false, windowWidth:800, width:760, x:0
+    });
+
+    pageEl.style.width=origWidth; pageEl.style.maxWidth=origMax;
+    replacedEls.forEach(({el,div})=>{ el.style.display=''; div.remove(); });
+    hideEls.forEach(el=>el.style.removeProperty('display'));
+
+    const imgData = cvs.toDataURL('image/jpeg',0.95);
+    const {jsPDF} = window.jspdf;
+    const pdf = new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const pdfW = pdf.internal.pageSize.getWidth();
+    const pdfH = pdf.internal.pageSize.getHeight();
+    const imgH = pdfW*(cvs.height/cvs.width);
+    if (imgH<=pdfH) {
+      pdf.addImage(imgData,'JPEG',0,0,pdfW,imgH);
+    } else {
+      let posY=0;
+      while(posY<imgH){ if(posY>0)pdf.addPage(); pdf.addImage(imgData,'JPEG',0,-posY,pdfW,imgH); posY+=pdfH; }
+    }
+    const pdfBase64 = pdf.output('datauristring').split(',')[1];
+
+    statusEl.textContent = '⏳ 드라이브 저장 중...';
+    payload.pdfBase64 = pdfBase64;
+
+    const res  = await fetch(SCRIPT_URL, {method:'POST', body:JSON.stringify(payload)});
+    const json = await res.json();
+
+    if (json.success) {
+      statusEl.textContent = '✅ 신청 및 PDF 저장이 완료되었습니다!';
+      statusEl.className = 'status-msg success';
+      btn.textContent = '제출 완료';
+      document.getElementById('printOverlay').classList.add('show');
+    } else {
+      throw new Error(json.error||'서버 오류');
+    }
+  } catch(err) {
+    statusEl.textContent = '❌ 오류: ' + err.message;
+    statusEl.className = 'status-msg error';
+    btn.disabled = false;
+    canvas.style.display = 'block';
+    sigImg.remove();
+  }
+}
+</script>
+</body>
+</html>
