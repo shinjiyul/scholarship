@@ -346,6 +346,27 @@
 </head>
 <body>
 
+
+<div id="scoreGuidePopup" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; border-radius:12px; padding:2rem 2.5rem; max-width:360px; width:90%; text-align:center; box-shadow:0 8px 32px rgba(0,0,0,0.2);">
+    <p style="font-size:1.1rem; font-weight:700; color:var(--green-dark); margin-bottom:0.6rem;">📋 평가점수 확인 안내</p>
+    <p style="font-size:0.85rem; color:var(--gray-700); line-height:1.7; margin-bottom:1.4rem;">
+      평가점수는 <strong>나의 이수 현황 조회</strong>에서<br>확인하실 수 있습니다.
+    </p>
+    <div style="display:flex; flex-direction:column; gap:0.6rem;">
+      <a href="https://script.google.com/macros/s/AKfycbxF_Svw-Fn2-XUeRNHIPO53KhfWS5lXVYhGGmFEUYp3OjZt1TKrPcf1xUyxrPjEwxPE/exec?mode=student"
+         target="_blank" rel="noopener"
+         onclick="closeScorePopup()"
+         style="display:block; height:44px; line-height:44px; background:var(--green-dark); color:#fff; border-radius:8px; font-size:0.9rem; font-weight:600; text-decoration:none;">
+        🔍 나의 이수 현황 조회
+      </a>
+      <button onclick="closeScorePopup()"
+        style="height:38px; background:none; border:1px solid var(--gray-200); border-radius:8px; font-family:inherit; font-size:0.85rem; color:var(--gray-400); cursor:pointer;">
+        닫고 직접 입력
+      </button>
+    </div>
+  </div>
+</div>
 <div id="printOverlay">
   <div class="print-card">
     <h3>✅ 신청이 완료되었습니다</h3>
@@ -739,6 +760,21 @@ function clearFile(inputId, displayId, btnId) {
   document.getElementById(btnId).style.display = 'flex';
 }
 
+/* ─── 평가점수 팝업 ─── */
+let scorePopupShown = false;
+function showScorePopup(input) {
+  if (scorePopupShown) return;
+  scorePopupShown = true;
+  const popup = document.getElementById('scoreGuidePopup');
+  popup.style.display = 'flex';
+  popup._targetInput = input;
+}
+function closeScorePopup() {
+  const popup = document.getElementById('scoreGuidePopup');
+  popup.style.display = 'none';
+  if (popup._targetInput) popup._targetInput.focus();
+}
+
 /* ─── 은행 직접입력 핸들러 ─── */
 function handleBankChange(sel) {
   const direct = document.getElementById('bankNameDirect');
@@ -938,7 +974,7 @@ function addEduRow() {
     <td><select class="td-select auto-md" onchange="onMdChange(this)" disabled><option value="">학번 입력 후 선택</option></select></td>
     <td><select class="td-select" onchange="onSubjectChange(this)">${buildSubjectOptions()}</select></td>
     <td><input type="text" class="auto-credits grade-input" placeholder="-" readonly style="background:var(--gray-100);color:var(--gray-700);"></td>
-    <td><input type="text" class="grade-input score-input" placeholder="점수" oninput="onScoreInput(this)"></td>
+    <td><input type="text" class="grade-input score-input" placeholder="점수" oninput="onScoreInput(this)" onfocus="showScorePopup(this)"></td>
     <td><input type="text" class="grade-input grade-input-auto" placeholder="-" readonly style="background:var(--gray-100);color:var(--gray-700);"></td>
   `;
   tbody.appendChild(tr);
@@ -1004,6 +1040,14 @@ function validateForm() {
   if (!document.getElementById('month').value) errors.push('제출 월');
   if (!document.getElementById('day').value) errors.push('제출 일');
   if (!hasSig) errors.push('전자서명');
+
+  // 이수사항 평가점수 필수
+  document.querySelectorAll('#eduBody tr').forEach((tr, i) => {
+    const subject = tr.querySelector('.td-select:not(.semester-input):not(.auto-md)')?.value || '';
+    if (!subject) return;
+    const score = tr.querySelector('.score-input')?.value.trim() || '';
+    if (!score) errors.push(`이수사항 ${i+1}행 평가점수`);
+  });
 
   // 이수사항 평가점수 필수
   document.querySelectorAll('#eduBody tr').forEach((tr, i) => {
