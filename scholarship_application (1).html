@@ -1030,16 +1030,33 @@ function clearSig(silent) {
 /* ─── 유효성 검사 ─── */
 function validateForm() {
   const errors = [];
-  if (!document.getElementById('dept').value) errors.push('계열/학과');
+  if (!document.getElementById('dept').value)            errors.push('계열/학과');
+  if (!document.getElementById('major').value)           errors.push('전공');
+  if (!document.getElementById('grade').value)           errors.push('학년');
   if (!document.getElementById('studentId').value.trim()) errors.push('학번');
-  if (!document.getElementById('name').value.trim()) errors.push('성명');
-  if (!document.getElementById('phone').value.trim()) errors.push('연락처');
+  if (!document.getElementById('name').value.trim())     errors.push('성명');
+  if (!document.getElementById('phone').value.trim())    errors.push('연락처');
   if (!document.getElementById('bankName').value.trim()) errors.push('은행명');
   if (!document.getElementById('accountNum').value.trim()) errors.push('계좌번호');
+  if (!document.getElementById('accountHolder').value.trim()) errors.push('예금주');
   if (!document.querySelector('input[name="consent"]:checked')) errors.push('개인정보 동의');
   if (!document.getElementById('month').value) errors.push('제출 월');
   if (!document.getElementById('day').value) errors.push('제출 일');
   if (!hasSig) errors.push('전자서명');
+
+  // 교육 이수 사항 최소 1행 필수
+  const eduRows = document.querySelectorAll('#eduBody tr');
+  let hasEdu = false;
+  eduRows.forEach(tr => {
+    const md      = tr.querySelector('.auto-md')?.value || '';
+    const subject = tr.querySelector('.td-select:not(.semester-input):not(.auto-md)')?.value || '';
+    if (md || subject) hasEdu = true;
+  });
+  if (!hasEdu) errors.push('교육 이수 사항(최소 1행 입력)');
+
+  // 제출 서류 업로드 필수
+  if (!document.getElementById('idCard').files[0]) errors.push('신분증 사본');
+  if (!document.getElementById('bankBook').files[0]) errors.push('통장 사본');
 
   // 이수사항 평가점수 필수
   document.querySelectorAll('#eduBody tr').forEach((tr, i) => {
@@ -1048,6 +1065,20 @@ function validateForm() {
     const score = tr.querySelector('.score-input')?.value.trim() || '';
     if (!score) errors.push(`이수사항 ${i+1}행 평가점수`);
   });
+
+  // 교육 이수 사항 최소 1행 필수
+  const eduRows = document.querySelectorAll('#eduBody tr');
+  let hasEdu = false;
+  eduRows.forEach(tr => {
+    const md      = tr.querySelector('.auto-md')?.value || '';
+    const subject = tr.querySelector('.td-select:not(.semester-input):not(.auto-md)')?.value || '';
+    if (md || subject) hasEdu = true;
+  });
+  if (!hasEdu) errors.push('교육 이수 사항(최소 1행 입력)');
+
+  // 제출 서류 업로드 필수
+  if (!document.getElementById('idCard').files[0]) errors.push('신분증 사본');
+  if (!document.getElementById('bankBook').files[0]) errors.push('통장 사본');
 
   // 이수사항 평가점수 필수
   document.querySelectorAll('#eduBody tr').forEach((tr, i) => {
