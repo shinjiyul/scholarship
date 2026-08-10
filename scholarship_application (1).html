@@ -846,7 +846,7 @@ function updateMdByStudentId() {
     if (!sid) {
       mdSel.disabled = true;
       mdSel.innerHTML = '<option value="">학번 입력 후 선택</option>';
-      const subSel = tr.querySelector('.td-select:not(.semester-input):not(.auto-md)');
+      const subSel = tr.querySelector('.subject-sel');
       if (subSel) subSel.innerHTML = '<option value="">교과목명 선택</option>';
       return;
     }
@@ -855,7 +855,7 @@ function updateMdByStudentId() {
     mdSel.innerHTML = buildMdOptions();
     mdSel.value = curMd;
     // 교과목도 갱신
-    const subSel = tr.querySelector('.td-select:not(.semester-input):not(.auto-md)');
+    const subSel = tr.querySelector('.subject-sel');
     if (subSel) {
       const found = MD_DATA.find(m => m.name === mdSel.value);
       subSel.innerHTML = found
@@ -910,7 +910,7 @@ function buildMdOptions() {
 
 function onMdChange(sel) {
   const tr = sel.closest('tr');
-  const subjectSel = tr.querySelector('.td-select:not(.semester-input):not(.auto-md)');
+  const subjectSel = tr.querySelector('.subject-sel');
   const found = MD_DATA.find(m => m.name === sel.value);
   if (!subjectSel) return;
   subjectSel.innerHTML = found
@@ -981,7 +981,7 @@ function addEduRow() {
       </select>
     </td>
     <td><select class="td-select auto-md" onchange="onMdChange(this)" disabled><option value="">학번 입력 후 선택</option></select></td>
-    <td><select class="td-select" onchange="onSubjectChange(this)">${buildSubjectOptions()}</select></td>
+    <td><select class="td-select subject-sel" onchange="onSubjectChange(this)"><option value="">마이크로디그리 먼저 선택</option></select></td>
     <td><input type="text" class="auto-credits grade-input" placeholder="-" readonly style="background:var(--gray-100);color:var(--gray-700);"></td>
     <td><input type="text" class="grade-input score-input" placeholder="점수" oninput="onScoreInput(this)" onfocus="showScorePopup(this)"></td>
     <td><input type="text" class="grade-input grade-input-auto" placeholder="-" readonly style="background:var(--gray-100);color:var(--gray-700);"></td>
@@ -1065,7 +1065,7 @@ function validateForm() {
   let hasEdu = false;
   document.querySelectorAll('#eduBody tr').forEach(tr => {
     const md      = tr.querySelector('.auto-md')?.value || '';
-    const subject = tr.querySelector('.td-select:not(.semester-input):not(.auto-md)')?.value || '';
+    const subject = tr.querySelector('.subject-sel')?.value || '';
     if (md || subject) hasEdu = true;
   });
   if (!hasEdu) errors.push('교육 이수 사항(최소 1행 입력)');
@@ -1076,7 +1076,7 @@ function validateForm() {
 
   // 평가점수 필수 (교과목 선택된 행)
   document.querySelectorAll('#eduBody tr').forEach((tr, i) => {
-    const subject = tr.querySelector('.td-select:not(.semester-input):not(.auto-md)')?.value || '';
+    const subject = tr.querySelector('.subject-sel')?.value || '';
     if (!subject) return;
     const score = tr.querySelector('.score-input')?.value.trim() || '';
     if (!score) errors.push(`이수사항 ${i+1}행 평가점수`);
