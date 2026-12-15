@@ -568,16 +568,7 @@
       <tbody id="eduBody"></tbody>
     </table>
     </div>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.7rem;">
-      <button class="add-row-btn" style="margin-top:0;" onclick="addEduRow()">
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        이수과목 행 추가
-      </button>
-      <button class="add-row-btn" style="margin-top:0; color:#c0392b; border-color:#e8a0a0;" onclick="removeLastEduRow()">
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        이수과목 행 삭제
-      </button>
-    </div>
+    <p id="eduHint" style="margin-top:0.6rem;font-size:0.75rem;color:var(--gray-500);line-height:1.5;">※ 첫 번째 행에서 마이크로디그리를 선택하면 3개 행에 동일하게 적용됩니다. 학년도·학기·교과목은 행마다 직접 선택하세요.<br>※ 평가점수·평가등급은 교과목 선택 시 시트에서 자동으로 불러옵니다.</p>
   </div>
 
   <!-- 섹션 4: 제출 서류 업로드 -->
@@ -697,7 +688,7 @@
 </div><!-- .page -->
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6mEkJhsbot1GA3gr6AUFqM14z7-Y6xreMhWSEHWL9qZGdsyjhZgw2QCS4bGDt2wAixg/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwCuDBgMXm2OQLx9MPZOGhwoLxZybN1aG5MGnpz4BBIbW5-gCs4WEpvLq36e5dHCGJC/exec";
 
 /* ─── 전공 드롭다운 연동 ─── */
 const majorMap = {
@@ -734,6 +725,8 @@ function formatPhone(el) {
 }
 
 /* ─── 성명 → 서약서 연동 ─── */
+document.getElementById('name').addEventListener('change', relookupAll);
+document.getElementById('studentId').addEventListener('change', relookupAll);
 document.getElementById('name').addEventListener('input', function() {
   document.getElementById('pledgeName').textContent = this.value.trim() || '—';
 });
@@ -817,18 +810,28 @@ const MD_26 = [
 
 // 표준(공유) MD
 const MD_STD = [
-  { name:'디지털그린바이오테크소재입문', subjects:['그린바이오현미경개론','그린바이오소재개론','바이오세라피개론','식물병원미생물학','식물분자생물학개론','식물생산과학입문','의공학기초와입문','그린바이오생명공학개론'] },
-  { name:'디지털그린바이오테크소재응용', subjects:['품종개량:식물유전자의비밀','바이오신기술','AI바이오프로그래밍','그린바이오현미경실습','의생명소재활용의기초','천연물소재응용의기초','표현체데이터분석및활용'] },
-  { name:'디지털그린바이오테크소재심화', subjects:['바이오신기술활용','다물리환경시뮬레이션','다중오믹스및NGS분석','생명정보로보는미생물','컴퓨터로보는식물생명공학','세포농업과오가노이드플랫폼','농생명데이터활용'] },
-  { name:'그린바이오파운드리입문', subjects:['친환경고분자개론','농업용빅데이터분석의기초','그린생산시스템과산업의이해','그린바이오식품생산','그린바이오시스템개론','로봇공학입문','첨단농업기계공학의기초'] },
-  { name:'그린바이오파운드리응용', subjects:['스마트식품가공시스템','그린바이오비즈니스','친환경고분자공정','식품의혁신:푸드테크','그린바이오신소재학','스마트저장유통기술','유전자조작기술:먹거리부터의약품까지'] },
-  { name:'그린바이오파운드리심화', subjects:['미래농림축산식품과학응용및실습','구조기반식품단백질공학','그린바이오화훼치유정원','식품대사체학','식품마이크로바이옴학','푸드테크학','농업로봇공학'] },
-  { name:'그린바이오에코시스템입문', subjects:['스마트산림방식학','그린포레스트자원학','그린바이오산업과가치창출','목재물리역학개론','기후변화와농업정책','생물자원에너지학개론','식물과기후변화'] },
-  { name:'그린바이오에코시스템응용', subjects:['식생원탐사','셀룰로오스화학소재기술','작물정보계측','기후변화대응그린인프라설계','식물·환경미생물학','기후변화산림생태계영향평가','자원순환과농업비즈니스'] },
-  { name:'그린바이오에코시스템심화', subjects:['생태산업경제','목질계바이오매스전환기술','원격탐사와생태계관리','그린바이오캡스톤프로젝트','기후변화적응계획','훼손산림생태계복원및관리','지역환경보전공학'] },
-  { name:'그린바이오스마트파밍입문', subjects:['동물세포공학입문','스마트양돈실무','스마트한우실무','스마트팜작물보호','스마트팜환경관리','스마트팜작물재배실습','첨단양돈실무','첨단한우실무'] },
-  { name:'그린바이오스마트파밍응용', subjects:['그린바이오와지속가능축산','스마트낙농실무','스마트양계실무','스마트팜데이터수집시스템','스마트팜시설구축','첨단낙농실무','첨단양계실무'] },
-  { name:'그린바이오스마트파밍심화', subjects:['스마트낙농유가공및유산균과학','농장동물행동복지와스트레스','경제동물과반려동물학','스마트팜영양관리','극한환경농업','식물모델링및시뮬레이션','친환경농업현장관리기술'] },
+  { name:'디지털그린바이오테크소재 입문', subjects:[{n:'그린바이오현미경개론',u:'서울대'},{n:'식물생산과학입문',u:'충남대'},{n:'그린바이오생명공학개론',u:'서울대'},{n:'그린바이오소재개론',u:'전남대'},{n:'바이오세라피개론',u:'충남대'},{n:'식물분자생물학개론',u:'전남대'},{n:'식물병원미생물학',u:'서울대'},{n:'의공학기초와입문',u:'전남대'}] },
+  { name:'디지털그린바이오테크소재 응용', subjects:[{n:'품종개량:식물유전자의비밀',u:'경희대'},{n:'바이오신기술',u:'충남대'},{n:'AI바이오프로그래밍',u:'경희대'},{n:'그린바이오현미경실습',u:'서울대'},{n:'그린바이오릴레이강좌',u:'서울대'},{n:'의생명소재활용의기초',u:'경희대'},{n:'천연물소재응용의기초',u:'경희대'},{n:'표현체데이터분석및활용',u:'충남대'},{n:'식물육종을위한분자유전학',u:'경희대'},{n:'약용작물과특수대사조절',u:'서울대'}] },
+  { name:'디지털그린바이오테크소재 심화', subjects:[{n:'생명정보로보는미생물',u:'경희대'},{n:'컴퓨터로보는식물생명공학',u:'경희대'},{n:'정밀육종을위한식물유전체학',u:'서울대'},{n:'농생명데이터활용',u:'충남대'},{n:'다물리환경시뮬레이션',u:'서울대'},{n:'세포농업과오가노이드플랫폼',u:'서울대'}] },
+  { name:'그린바이오파운드리 입문', subjects:[{n:'친환경고분자개론',u:'서울대'},{n:'농업용빅데이터분석의기초',u:'경희대'},{n:'그린생산시스템과산업의이해',u:'충남대'},{n:'그린바이오식품생산',u:'충남대'},{n:'그린바이오시스템개론',u:'전남대'},{n:'로봇공학입문',u:'전남대'},{n:'첨단농업기계공학의기초',u:'전남대'},{n:'쌀과밥맛의이해',u:'서울대'}] },
+  { name:'그린바이오파운드리 응용', subjects:[{n:'스마트식품가공시스템',u:'충남대'},{n:'그린바이오비즈니스',u:'서울대'},{n:'친환경고분자공정',u:'서울대'},{n:'식품의혁신:푸드테크',u:'경희대'},{n:'그린바이오신소재학',u:'전남대'},{n:'스마트저장유통기술',u:'서울대'},{n:'유전자조작기술:먹거리부터의약품까지',u:'경희대'},{n:'바이오의약품개발을위한식물의활용',u:'경희대'}] },
+  { name:'그린바이오파운드리 심화', subjects:[{n:'그린바이오화훼치유정원',u:'전남대'},{n:'식품대사체학',u:'서울대'},{n:'농업로봇공학',u:'서울대'},{n:'스마트팜을위한기계학습기초및응용',u:'서울대'},{n:'그린바이오소재기기분석의이해',u:'서울대'}] },
+  { name:'그린바이오에코시스템 입문', subjects:[{n:'스마트산림번식학',u:'서울대'},{n:'그린포레스트자원학',u:'충남대'},{n:'그린바이오산업과가치창출',u:'충남대'},{n:'목재물리역학개론',u:'서울대'},{n:'기후변화와농업정책',u:'충남대'},{n:'생물자원에너지학개론',u:'전남대'},{n:'식물과기후변화',u:'경희대'},{n:'지속가능한미래를여는식물의비밀',u:'경희대'},{n:'생태계와수분매개자',u:'서울대'}] },
+  { name:'그린바이오에코시스템 응용', subjects:[{n:'식생원격탐사',u:'경희대'},{n:'셀룰로오스활용소재기술',u:'서울대'},{n:'작물정보계측',u:'서울대'},{n:'기후변화대응그린인프라설계',u:'서울대'},{n:'식물-환경미생물학',u:'충남대'},{n:'기후변화와산림생태계영향평가',u:'서울대'},{n:'환경조절농업',u:'충남대'},{n:'농업생태계와토양지하수',u:'전남대'}] },
+  { name:'그린바이오에코시스템 심화', subjects:[{n:'생태산업경제',u:'충남대'},{n:'목질계바이오매스전환기술',u:'서울대'},{n:'원격탐사와생태계관리',u:'서울대'},{n:'그린바이오캡스톤프로젝트1',u:'서울대'},{n:'기후변화와농업기상재해',u:'서울대'},{n:'훼손산림생태계복원및관리',u:'서울대'},{n:'지역환경보전공학',u:'서울대'},{n:'농업환경화학및독성학',u:'전남대'}] },
+  { name:'그린바이오스마트파밍 입문', subjects:[{n:'동물세포공학입문',u:'전남대'},{n:'스마트양돈실무',u:'연암대'},{n:'스마트한우실무',u:'연암대'},{n:'스마트팜작물보호',u:'연암대'},{n:'스마트팜환경관리',u:'연암대'},{n:'스마트팜작물재배실습',u:'연암대'},{n:'첨단양돈실무',u:'연암대'},{n:'첨단한우실무',u:'연암대'},{n:'동물영양의이해',u:'충남대'},{n:'그린바이오생체물성공학및실습',u:'서울대'}] },
+  { name:'그린바이오스마트파밍 응용', subjects:[{n:'그린바이오와지속가능축산',u:'충남대'},{n:'스마트낙농실무',u:'연암대'},{n:'스마트양계실무',u:'연암대'},{n:'스마트팜데이터수집시스템',u:'연암대'},{n:'스마트팜시설구축',u:'연암대'},{n:'첨단낙농실무',u:'연암대'},{n:'첨단양계실무',u:'연암대'},{n:'동물생식공학',u:'전남대'},{n:'경제동물기후변화대응기술',u:'서울대'}] },
+  { name:'그린바이오스마트파밍 심화', subjects:[{n:'스마트낙농유가공및유산균과학',u:'서울대'},{n:'농장동물행동복지와스트레스',u:'전남대'},{n:'경제동물과반려동물학',u:'서울대'},{n:'스마트팜영양관리',u:'연암대'},{n:'극한환경농업',u:'연암대'},{n:'식물모델링및시뮬레이션',u:'서울대'},{n:'친환경축산과동물복지',u:'서울대'}] },
+  { name:'그린바이오식품제조공정실무 입문', subjects:[{n:'식물생산과학입문',u:'충남대'},{n:'그린바이오소재개론',u:'전남대'},{n:'식품제조공정기초실습',u:'전남대'}] },
+  { name:'그린바이오식품제조공정실무 전문가(27년 개설예정)', subjects:[{n:'우주농업과미래식량',u:'충남대'},{n:'초격차푸드테크∙애그테크',u:'전남대'},{n:'식품위생법규',u:'전남대'}] },
+  { name:'그린바이오 AI(27년 개설 예정)', subjects:[{n:'바이오빅데이터분석실무',u:'충남대'},{n:'AI식품공학',u:'전남대'},{n:'AI바이오프로그래밍',u:'경희대'}] },
+  { name:'글로벌그린바이오소재생산 실무', subjects:[{n:'그린바이오식품생산',u:'충남대'},{n:'그린바이오신소재학',u:'전남대'},{n:'식량경제와그린바이오산업의이해',u:'충남대'},{n:'디지털그린바이오시스템연수',u:'충남대'}] },
+  { name:'그린모빌리티시스템 입문', subjects:[{n:'친환경차시스템공학개론',u:'계명대, 선문대, 인하대'},{n:'융합기초동역학',u:'국민대'},{n:'자동차모빌리티기초',u:'국민대'},{n:'미래자동차혁명',u:'국민대'},{n:'그린포레스트자원학',u:'충남대'},{n:'그린바이오산업과가치창출',u:'충남대'},{n:'그린생산시스템과산업의이해',u:'충남대'},{n:'첨단농업기계공학의기초',u:'전남대'}] },
+  { name:'그린모빌리티시스템 응용', subjects:[{n:'차량소프트웨어엔지니어링',u:'국민대'},{n:'자율주행자동차기술',u:'국민대'},{n:'자동차배터리',u:'인하대'},{n:'자동차인공지능',u:'국민대'},{n:'자동제어',u:'국민대'},{n:'푸드테크소재가공과물성평가',u:'충남대'},{n:'AI식품공학',u:'전남대'},{n:'그린바이오신소재학',u:'전남대'},{n:'로봇공학입문',u:'전남대'}] },
+  { name:'그린모빌리티시스템 심화', subjects:[{n:'하이브리드및전기자동차',u:'국민대'},{n:'다학제간캡스톤디자인',u:'국민대'},{n:'스마트모빌리티서비스',u:'아주대'},{n:'자율주행V2X통신',u:'충북대, 선문대'},{n:'차량센서공학',u:'국민대'},{n:'농업생태계와토양지하수',u:'전남대'},{n:'생물자원에너지학개론',u:'전남대'},{n:'농생명데이터활용',u:'충남대'},{n:'환경조절농업',u:'충남대'}] },
+  { name:'스마트바이오웰니스', subjects:[{n:'힐링웰니스케어산업',u:'단국대'},{n:'바이오헬스인문학',u:'단국대'},{n:'바이오헬스인간과질병',u:'단국대'},{n:'바이오세라피개론',u:'충남대'},{n:'그린바이오화훼치유정원',u:'전남대'}] },
+  { name:'미배치', subjects:[{n:'디지털그린바이오시스템미래기술탐색',u:'충남대'},{n:'디지털그린바이오시스템연수',u:'충남대'},{n:'그린바이오진로설계',u:'충남대'},{n:'첨단기술과융합사고',u:'충남대'},{n:'디지털그린바이오소재미래기술탐색',u:'충남대'},{n:'디지털그린바이오소재연수',u:'충남대'}] },
+  { name:'미배정', subjects:[{n:'창의프로젝트과제1',u:'서울대'},{n:'창의프로젝트과제2',u:'서울대'},{n:'그린바이오캡스톤프로젝트2',u:'서울대'}] },
 ];
 
 // 학번에 따라 적용 데이터 결정 (표준은 항상 포함)
@@ -859,8 +862,9 @@ function updateMdByStudentId() {
     if (subSel) {
       const found = MD_DATA.find(m => m.name === mdSel.value);
       subSel.innerHTML = found
-        ? '<option value="">교과목명 선택</option>' + found.subjects.map(s=>`<option value="${s}">${subjectLabel(s)}</option>`).join('')
+        ? '<option value="">교과목명 선택</option>' + found.subjects.map(s=>`<option value="${subName(s)}">${subjectLabel(s)}</option>`).join('')
         : '<option value="">교과목명 선택</option>';
+      clearScore(tr);
     }
   });
 }
@@ -893,7 +897,9 @@ const EXTERNAL_UNIV = {
   '그린바이오캡스톤프로젝트':'충남대','기후변화적응계획':'충남대','지역환경보전공학':'충남대',
 };
 
+function subName(s) { return typeof s === 'string' ? s : s.n; }
 function subjectLabel(s) {
+  if (typeof s !== 'string') return (s.u && s.u !== '연암대') ? `(${s.u}) ${s.n}` : s.n;
   const univ = EXTERNAL_UNIV[s];
   return univ ? `(${univ}) ${s}` : s;
 }
@@ -908,14 +914,34 @@ function buildMdOptions() {
   return '<option value="">마이크로디그리명 선택</option>' + specOpts + stdOpts;
 }
 
-function onMdChange(sel) {
-  const tr = sel.closest('tr');
+function fillSubjects(tr, mdName) {
   const subjectSel = tr.querySelector('.subject-sel');
-  const found = MD_DATA.find(m => m.name === sel.value);
+  const found = MD_DATA.find(m => m.name === mdName);
   if (!subjectSel) return;
   subjectSel.innerHTML = found
-    ? '<option value="">교과목명 선택</option>' + found.subjects.map(s => `<option value="${s}">${subjectLabel(s)}</option>`).join('')
+    ? '<option value="">교과목명 선택</option>' + found.subjects.map(s => `<option value="${subName(s)}">${subjectLabel(s)}</option>`).join('')
     : buildSubjectOptions();
+  clearScore(tr);
+}
+function onMdChange(sel) {
+  // 마이크로디그리 이수 지원금: 첫 행 선택값을 3개 행 모두에 적용
+  const rows = [...document.querySelectorAll('#eduBody tr')];
+  rows.forEach(tr => {
+    const md = tr.querySelector('.auto-md');
+    if (md !== sel) md.value = sel.value;
+    fillSubjects(tr, sel.value);
+  });
+}
+function lockMdRows() {
+  document.querySelectorAll('#eduBody tr').forEach((tr, i) => {
+    const md = tr.querySelector('.auto-md');
+    if (!md) return;
+    md.style.pointerEvents = i === 0 ? '' : 'none';
+    md.style.background = i === 0 ? '' : 'var(--gray-100)';
+  });
+}
+function onTermChange(sel) {
+  lookupScore(sel.closest('tr'));
 }
 
 /* ─── 교과목 데이터 (추후 업데이트) ─── */
@@ -927,11 +953,48 @@ function buildSubjectOptions() {
 }
 
 function onSubjectChange(sel) {
-  const tr = sel.closest('tr');
-  const creditCell = tr.querySelector('.auto-credits');
-  const found = SUBJECT_DATA.find(s => s.name === sel.value);
-  creditCell.value = found ? found.credits : '';
-  updateGradeField(tr, 'other');
+  lookupScore(sel.closest('tr'));
+}
+
+/* ─── 평가점수 자동 조회 (시트 기준, 서울대 포함) ─── */
+function clearScore(tr) {
+  const sc = tr.querySelector('.score-input'), g = tr.querySelector('.grade-input-auto'), cr = tr.querySelector('.auto-credits');
+  if (sc) { sc.value = ''; sc.placeholder = '자동'; }
+  if (g) g.value = '';
+  if (cr) cr.value = '';
+}
+async function lookupScore(tr) {
+  const subject = tr.querySelector('.subject-sel')?.value || '';
+  const sid  = document.getElementById('studentId').value.trim();
+  const name = document.getElementById('name').value.trim();
+  const year = tr.querySelector('.year-input')?.value || '';
+  const term = tr.querySelector('.semester-input')?.value || '';
+  const sc = tr.querySelector('.score-input'), g = tr.querySelector('.grade-input-auto'), cr = tr.querySelector('.auto-credits');
+  clearScore(tr);
+  if (!subject) return;
+  if (!sid || !name) { sc.placeholder = '학번·성명 입력'; return; }
+  const token = String(Date.now()) + Math.random();
+  tr._tok = token;
+  sc.placeholder = '조회중…';
+  try {
+    const q = new URLSearchParams({ action:'getScore', studentId:sid, name, subject, year, term });
+    const res = await fetch(SCRIPT_URL + '?' + q.toString());
+    const r = await res.json();
+    if (tr._tok !== token) return;           // 이후 변경된 요청이면 무시
+    if (r.success && r.found) {
+      sc.value = r.score !== '' && r.score != null ? r.score : '';
+      g.value  = (r.grade && String(r.grade).trim()) || scoreToGrade(r.score);
+      if (r.credits !== '' && r.credits != null) cr.value = r.credits;
+      sc.placeholder = '자동';
+    } else {
+      sc.placeholder = '조회불가';
+    }
+  } catch (err) {
+    if (tr._tok === token) sc.placeholder = '조회오류';
+  }
+}
+function relookupAll() {
+  document.querySelectorAll('#eduBody tr').forEach(tr => lookupScore(tr));
 }
 
 /* ─── 등급 자동 계산 ─── */
@@ -966,7 +1029,7 @@ function addEduRow() {
   tr.innerHTML = `
     <td class="row-num">${rowCount}</td>
     <td>
-      <select class="td-select year-input">
+      <select class="td-select year-input" onchange="onTermChange(this)">
         <option value="">연도</option>
         <option>2024</option>
         <option>2025</option>
@@ -975,7 +1038,7 @@ function addEduRow() {
       </select>
     </td>
     <td>
-      <select class="td-select semester-input">
+      <select class="td-select semester-input" onchange="onTermChange(this)">
         <option value="">학기</option>
         <option>1</option><option>하계</option><option>2</option><option>동계</option>
       </select>
@@ -983,12 +1046,13 @@ function addEduRow() {
     <td><select class="td-select auto-md" onchange="onMdChange(this)" disabled><option value="">학번 입력 후 선택</option></select></td>
     <td><select class="td-select subject-sel" onchange="onSubjectChange(this)"><option value="">마이크로디그리 먼저 선택</option></select></td>
     <td><input type="text" class="auto-credits grade-input" placeholder="-" readonly style="background:var(--gray-100);color:var(--gray-700);"></td>
-    <td><input type="text" class="grade-input score-input" placeholder="점수" oninput="onScoreInput(this)" onfocus="showScorePopup(this)"></td>
+    <td><input type="text" class="grade-input score-input" placeholder="자동" readonly style="background:var(--gray-100);color:var(--gray-700);"></td>
     <td><input type="text" class="grade-input grade-input-auto" placeholder="-" readonly style="background:var(--gray-100);color:var(--gray-700);"></td>
   `;
   tbody.appendChild(tr);
 }
 for(let i=0;i<3;i++) addEduRow();
+lockMdRows();
 
 function removeLastEduRow() {
   const tbody = document.getElementById('eduBody');
@@ -1079,7 +1143,9 @@ function validateForm() {
     const subject = tr.querySelector('.subject-sel')?.value || '';
     if (!subject) return;
     const score = tr.querySelector('.score-input')?.value.trim() || '';
-    if (!score) errors.push(`이수사항 ${i+1}행 평가점수`);
+    if (!tr.querySelector('.year-input')?.value) errors.push(`이수사항 ${i+1}행 학년도`);
+    if (!tr.querySelector('.semester-input')?.value) errors.push(`이수사항 ${i+1}행 학기`);
+    if (!score) errors.push(`이수사항 ${i+1}행 평가점수(시트에서 조회되지 않음 - 학번·성명·학년도·학기·교과목 확인)`);
   });
 
   return errors;
