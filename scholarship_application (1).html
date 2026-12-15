@@ -983,7 +983,7 @@ async function lookupScore(tr) {
     if (tr._tok !== token) return;           // 이후 변경된 요청이면 무시
     if (r.success && r.found) {
       sc.value = r.score !== '' && r.score != null ? r.score : '';
-      g.value  = (r.grade && String(r.grade).trim()) || scoreToGrade(r.score);
+      g.value  = scoreToGrade(r.score);
       if (r.credits !== '' && r.credits != null) cr.value = r.credits;
       sc.placeholder = '자동';
     } else {
